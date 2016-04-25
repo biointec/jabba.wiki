@@ -81,7 +81,7 @@ First we download and compile the software:
 >make brownie  
 >cp src/brownie ../bin/brownie  
 >cd ../..  
->git clone https://github.com/biointec/jabba.git
+>git clone https://github.com/biointec/jabba.git  
 >cd jabba  
 >./compile.sh  
 >cd ..  
