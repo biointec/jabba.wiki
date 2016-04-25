@@ -81,8 +81,8 @@ First we download and compile the software:
 >make brownie  
 >cp src/brownie ../bin/brownie  
 >cd ../..  
->git clone https://github.com/gmiclotte/Jabba.git  
->cd Jabba  
+>git clone https://github.com/biointec/jabba.git
+>cd jabba  
 >./compile.sh  
 >cd ..  
 
@@ -91,4 +91,4 @@ Now we are ready to run the tools:
 >./karect/karect -correct -matchtype=hamming -celltype=haploid -inputfile=short_reads.fastq -resultdir=karect_output -tempdir=karect_output  
 >mkdir brownie_output  
 >./brownie/bin/brownie graphCorrection -p brownie_output -k 75 karect_output/karect_short_reads.fastq  
->./Jabba/bin/jabba -o jabba_output -k 75 -g brownie_output/DBGraph.fasta -fastq long_reads.fastq  
+>./jabba/bin/jabba -o jabba_output -k 75 -g brownie_output/DBGraph.fasta -fastq long_reads.fastq  
