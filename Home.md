@@ -72,7 +72,7 @@ First we download and compile the software:
 >cd karect  
 >make  
 >cd ..  
->git clone https://github.com/jfostier/brownie.git  
+>git clone https://github.com/biointec/brownie.git  
 >cd brownie  
 >mkdir build  
 >mkdir bin  
