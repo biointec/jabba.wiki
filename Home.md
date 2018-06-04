@@ -19,30 +19,33 @@ To build a de Bruijn graph from sequencing reads, one can use [brownie](http://b
 
 brownie will concatenate linear nodes and can output the graph in the desired graph format.  
 To build a graph with brownie from a fastq file short_reads.fastq containing short reads:  
->$ ./brownie graphCorrection -p brownie_data -k 75 short_reads.fastq  
-
+```bash
+./brownie graphCorrection -p brownie_data -k 75 short_reads.fastq  
+```
 To build a graph with brownie from a fasta file genome.fasta containing a reference genome (in this case the graph is not corrected):  
->$ ./brownie graphConstruction -p brownie_data -k 75 genome.fasta  
-
+```bash
+./brownie graphConstruction -p brownie_data -k 75 genome.fasta  
+```
 In both cases the graph file brownie_data/DBGraph.fasta will be created.
 
 Installation
 ============
 At the moment Jabba is available for Linux. It requires CMake 2.6 and GCC 4.7.
 Jabba can be compiled as follows:
->$ mkdir -p build  
->$ cd build  
->$ cmake ../  
->$ make
->$ cd ..  
->$ mkdir -p bin  
->$ cp -b ./build/src/Jabba ./bin/Jabba  
-
+```bash
+mkdir -p build  
+cd build  
+cmake ../  
+make
+cd ..  
+mkdir -p bin  
+cp -b ./build/src/Jabba ./bin/Jabba  
+```
 This code is also available in the compile.sh script in the main Jabba directory.
 
 Usage
 =====
->$ jabba [options] [file_options] file1 [[file_options] file2]...  
+>jabba [options] [file_options] file1 [[file_options] file2]...  
 [options]  
   -h	--help		display help page  
   -i	--info		display information page  
@@ -60,22 +63,26 @@ Usage
   -g	--graph		graph input file [default = DBGraph.fasta]  
 
 examples:  
->$ ./jabba --dbgk 31 --graph DBGraph.txt -fastq reads.fastq  
->$ ./jabba -o Jabba -l 20 -k 31 -p 2 -e 1 -g DBGraph.fasta -fastq reads1.fastq reads2.fastq -fasta reads3.fasta  
-
+```bash
+./jabba --dbgk 31 --graph DBGraph.txt -fastq reads.fastq  
+./jabba -o Jabba -l 20 -k 31 -p 2 -e 1 -g DBGraph.fasta -fastq reads1.fastq reads2.fastq -fasta reads3.fasta  
+```
 Example
 =======
 Given an Illumina dataset short_reads.fastq and a PacBio dataset long_reads.fastq, the following pipeline can be used:  
 First we download and compile the software:  
   
->$ git clone https://github.com/biointec/jabba.git  
->$ cd jabba  
->$ ./compile.sh  
->$ cd ..  
-
+```bash
+git clone https://github.com/biointec/jabba.git  
+cd jabba  
+./compile.sh  
+cd ..  
+```
 Now we are ready to run the tools:  
->$ mkdir karect_output  
->$ ./jabba/bin/karect -correct -matchtype=hamming -celltype=haploid -inputfile=short_reads.fastq -resultdir=karect_output -tempdir=karect_output  
->$ mkdir brownie_output  
->$ ./jabba/bin/brownie graphCorrection -p brownie_output -k 75 karect_output/karect_short_reads.fastq  
->$ ./jabba/bin/jabba -o jabba_output -k 75 -g brownie_output/DBGraph.fasta -fastq long_reads.fastq  
+```bash
+mkdir karect_output  
+./jabba/bin/karect -correct -matchtype=hamming -celltype=haploid -inputfile=short_reads.fastq -resultdir=karect_output -tempdir=karect_output  
+mkdir brownie_output  
+./jabba/bin/brownie graphCorrection -p brownie_output -k 75 karect_output/karect_short_reads.fastq  
+./jabba/bin/jabba -o jabba_output -k 75 -g brownie_output/DBGraph.fasta -fastq long_reads.fastq  
+```
